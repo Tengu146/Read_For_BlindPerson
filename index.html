@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ứng dụng Đọc Văn bản</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ứng dụng Đọc Văn bản cho Người Khiếm thị</h1>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <input type="file" id="imageInput" accept="image/*" class="hidden">
+                <button id="uploadButton" class="primary-button">Tải ảnh lên</button>
+                <div id="imagePreview" class="preview-container"></div>
+            </div>
+
+            <div class="text-section">
+                <div id="recognizedText" class="text-container"></div>
+            </div>
+
+            <div class="control-section">
+                <div class="voice-controls">
+                    <select id="voiceSelect" class="voice-select">
+                        <option value="banmai">Ban Mai</option>
+                        <option value="lannhi">Lan Nhi</option>
+                        <option value="leminh">Lê Minh</option>
+                        <option value="myan">Mỹ An</option>
+                        <option value="thuminh">Thu Minh</option>
+                        <option value="giahuy">Gia Huy</option>
+                        <option value="linhsan">Linh San</option>
+                    </select>
+                    <input type="range" id="speedControl" min="0.5" max="1.5" step="0.1" value="1.0" class="speed-slider">
+                    <span id="speedValue">Tốc độ: 1.0</span>
+                </div>
+                <div class="action-buttons">
+                    <button id="startButton" class="control-button">Bắt đầu đọc</button>
+                    <button id="pauseButton" class="control-button">Tạm dừng</button>
+                    <button id="stopButton" class="control-button">Dừng</button>
+                </div>
+            </div>
+
+            <div class="voice-command-section">
+                <p class="instruction">Giữ phím Space để nói lệnh điều khiển</p>
+                <div id="commandStatus" class="status"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Giữ phím Space và nói các lệnh: "đọc văn bản", "dừng đọc", "đọc tiếp", "đọc lại"</p>
+        </footer>
+    </div>
+
+    <script type="module" src="js/tts.js"></script>
+    <script type="module" src="js/voiceControl.js"></script>
+    <script type="module" src="js/ocr.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
